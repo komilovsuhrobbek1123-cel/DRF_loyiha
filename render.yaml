@@ -1,0 +1,16 @@
+# Render.com uchun tayyor sozlama: New > Blueprint > repozitoriyni tanlang
+services:
+  - type: web
+    name: drf-klinika-qabuli
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn config.wsgi:application --workers 1 --threads 4
+    healthCheckPath: /healthz/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEMO_DATA
+        value: "1"

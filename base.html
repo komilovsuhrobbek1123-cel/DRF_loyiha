@@ -1,0 +1,26 @@
+{% load static %}<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Klinika qabuli</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="{% url 'home' %}">Klinika qabuli</a>
+      <nav>
+        <a href="{% url 'home' %}">SSR</a>
+        <a href="{% url 'csr' %}">CSR</a>
+        <a href="{% url 'swagger' %}">Swagger</a>
+        <a href="{% url 'redoc' %}">Redoc</a>
+        <a href="/api/">API</a>
+        <a href="{% url 'admin:index' %}">Admin</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">{% block content %}{% endblock %}</main>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

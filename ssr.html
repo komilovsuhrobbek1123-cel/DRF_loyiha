@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Klinika shifokorlari</h1>
+<p class="note">Shifokor tanlash, bo'sh vaqtlarni ko'rish va qabulga yozilish tizimi. Bu sahifa <b>serverda</b> tayyorlangan (SSR): Django HTML'ni tayyor holda yuboradi.</p>
+<div class="grid">
+  {% for item in items %}
+    <article class="card">{% include "_card.html" %}</article>
+  {% empty %}
+    <p>Hozircha ma'lumot yo'q. <code>python manage.py seed</code> buyrug'ini ishga tushiring.</p>
+  {% endfor %}
+</div>
+{% endblock %}

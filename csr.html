@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<h1>Klinika shifokorlari</h1>
+<p class="note">Bu sahifa <b>brauzerda</b> yig'iladi (CSR): JavaScript ma'lumotni <code id="api-url"></code> manzilidan JSON ko'rinishida oladi.</p>
+<form id="search-form" class="search">
+  <input id="search" type="search" placeholder="Qidirish..." aria-label="Qidirish">
+  <button type="submit">Qidirish</button>
+</form>
+<p id="status" role="status">Yuklanmoqda...</p>
+<div id="list" class="grid"></div>
+<div class="pager">
+  <button id="prev" type="button" disabled>Oldingi</button>
+  <button id="next" type="button" disabled>Keyingi</button>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/card.js' %}"></script>
+<script src="{% static 'js/csr.js' %}"></script>
+{% endblock %}
